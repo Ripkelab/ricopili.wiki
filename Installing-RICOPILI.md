@@ -149,7 +149,7 @@ This is an interactive script that will take care of the installation in your co
 If RICOPILI is already installed in the system under your account, it will ask you if you wish to unset the Ricopili PATH settings first. For first time custom installation it is highly recommended to do so. <br>
 The configuration script will give you the two commands you have to issue. You just need to copy/paste them into the command line. <br>
 
-## .bashrc files
+## SURFsnellius .bashrc file
 In addition, you need to add the following lines to your .bashrc file, if they haven't been added automatically by the rp_config module:
 ```bash
 export rp_perlpackages="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/perl_modules"

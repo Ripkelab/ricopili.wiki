@@ -1,4 +1,3 @@
-# RICOPILI
 **Author**: Alice Braun [braun@broadinstitute.org](mailto:braun@broadinstitute.org)<br> 
 
 `Last update: 2025-07-11` <br>
@@ -99,7 +98,7 @@ Edit `ricopili.conf` via your preferred text editor and paste the following cont
 ## SURFsnellius ricopili.conf file 
 ```bash
 cat ricopili.conf 
-eloc /home/pgca1scz/.conda/envs/rp_env/bin/ # conda environment installation
+eloc /home/$USER/.conda/envs/rp_env/bin/ # conda environment installation
 i2loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/impute_v2
 i4loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/impute_v4
 hmloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/hapmap_ref/
@@ -109,7 +108,7 @@ gmloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/genetic_map_files
 sh5loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/shapeit5 
 plink2loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/plink2/plink2 
 rloc /home/$USER/.conda/envs/rp_env/bin/R # conda environment installation
-ldsc_start /home/pgca1scz/.conda/envs/ldsc/bin/ # conda ldsc environment which runs on python 2.7
+ldsc_start /home/$USER/.conda/envs/ldsc/bin/ # conda ldsc environment which runs on python 2.7
 sh3loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/shapeit3
 tabixloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/tabix/
 bcloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/bcftools/bcftools-1.18
@@ -118,7 +117,7 @@ ealoc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/eagle
 bgziploc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/bgzip/
 ldsc_ref /gpfs/work5/0/pgcdac/ricopili_download/dependencies/ldsc/
 liloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/liftover/
-rpac /gpfs/home1/pgca1scz/.conda/envs/rp_env/lib/R/library # conda environment installation
+rpac /gpfs/home1/$USER/.conda/envs/rp_env/lib/R/library # conda environment installation
 p2loc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/plink
 shloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/shapeit
 meloc /gpfs/work5/0/pgcdac/ricopili_download/dependencies/metal/
@@ -143,13 +142,25 @@ batch_other_job_flags --partition=genoa_SPACE_--cpus-per-task=32
 batch_job_output_jid Submitted_SPACE_batch_SPACE_job_SPACE_XXX
 batch_ncores_per_node 32
 batch_mem_per_node 56
-(base)  pgca1scz@snellius.surl.nl:~ : 
 ```
 
 Start the script `./rp_config` from within the **`rp_bin` directory**. <br>
 This is an interactive script that will take care of the installation in your computer cluster environment. <br>
 If RICOPILI is already installed in the system under your account, it will ask you if you wish to unset the Ricopili PATH settings first. For first time custom installation it is highly recommended to do so. <br>
 The configuration script will give you the two commands you have to issue. You just need to copy/paste them into the command line. <br>
+
+## .bashrc files
+In addition, you need to add the following lines to your .bashrc file, if they haven't been added automatically by the rp_config module:
+```bash
+export rp_perlpackages="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/perl_modules"
+export RPHOME="/home/$USER"
+export PATH="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/plink:$PATH"
+export PATH="/home/$USER/rp_bin/pdfjam:$PATH"
+export PATH="/home/$USER/rp_bin/pdfjam/pdfjoin:$PATH"
+export PATH="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/texlive/2025/2025/bin/x86_64-linux:$PATH"
+export MANPATH="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/texlive/2025/2025/texmf-dist/doc/man"
+export INFOPATH="/gpfs/work5/0/pgcdac/ricopili_download/dependencies/texlive/2025/2025/texmf-dist/doc/info"
+```
 
 ## SURFsnellius rp_config.custom.txt file 
 If the configuration script cannot find a configuration file (by default the script is looking for a file named `rp_config.custom.txt`) an empty file is created, that needs to be filled by you and/or a system-administrator. <br>
